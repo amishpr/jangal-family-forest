@@ -74,6 +74,11 @@
     X-Robots-Tag = "noindex, follow"
 
 [[headers]]
+  for = "/about/"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
   for = "/privacy/"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"

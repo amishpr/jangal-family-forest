@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-// The site (PLAN 9 "Site and speed", 10.1 to 10.4, TODO.md F6 and F7): the app at "/", the privacy
-// and 404 pages, and "/app/" sending old links to "/". There's no landing page any more.
+// The site (PLAN 9 "Site and speed", 10.1 to 10.4, TODO.md F6 and F7): the app at "/", the about,
+// privacy and 404 pages, and "/app/" sending old links to "/". The landing page is /about/ (LANDING.md).
 
 test('the app at / has its search and preview tags, and says what Jangal is without JavaScript', async ({ page, request }) => {
   const html = await (await request.get('/')).text()
@@ -29,6 +29,7 @@ test('the start screen: the name, then the ways in, then a short word about Jang
   await expect(page.getByRole('heading', { name: 'About Jangal' })).toBeVisible()
   await expect(page.locator('.start-points li')).toHaveCount(6)
   await expect(page.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy/')
+  await expect(page.getByRole('link', { name: 'More about Jangal' })).toHaveAttribute('href', '/about/')
   // "The Family Forest" sits under the wordmark, not beside it
   const [mark, sub] = await Promise.all([h1.locator('.wm').boundingBox(), h1.locator('.sub').boundingBox()])
   expect(sub!.y).toBeGreaterThan(mark!.y + mark!.height - 4)
@@ -77,6 +78,47 @@ test('with a tree open, About shows the start page, with the way back to the tre
   await expect(page.locator('.nm-in')).toBeFocused()
 })
 
+test('the about page is written for search: its tags, one heading, its structured data, and no JavaScript bundle (LANDING.md)', async ({ page }) => {
+  await page.goto('/about/')
+  await expect(page).toHaveTitle(/^Free Family Tree Maker/)
+  expect((await page.title()).length).toBeLessThanOrEqual(60)
+  const meta = (sel: string, attr = 'content') => page.locator(sel).first().getAttribute(attr)
+  expect((await meta('meta[name="description"]'))!.length).toBeLessThanOrEqual(160)
+  expect(await meta('link[rel="canonical"]', 'href')).toMatch(/^https?:\/\/[^/]+\/about\/$/)
+  expect(await meta('meta[name="robots"]')).toContain('index, follow')
+  await expect(page.locator('h1')).toHaveCount(1)
+  await expect(page.locator('h1')).toHaveText('A free family tree maker that stays on your device')
+  expect(await page.locator('script[src]').count()).toBe(0)
+  const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)
+  expect(ld['@graph'].map((x: { '@type': string }) => x['@type'])).toEqual(['AboutPage', 'WebSite', 'WebApplication'])
+  expect(ld['@graph'][0].url).toMatch(/\/about\/$/)
+  // Every picture says what it shows, and keeps its space while it loads
+  for (const img of await page.locator('main img').all()) {
+    expect((await img.getAttribute('alt'))!.length).toBeGreaterThan(20)
+    expect(await img.getAttribute('width')).toBeTruthy()
+  }
+  await expect(page.locator('header').getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('link', { name: 'Start your tree' }).first()).toHaveAttribute('href', '/')
+  await expect(page.getByRole('link', { name: 'Explore a sample family' }).first()).toHaveAttribute('href', '/?sample')
+  await expect(page.locator('main').getByRole('link', { name: 'Read the privacy page' })).toHaveAttribute('href', '/privacy/')
+  // The comparison is a real table, Jangal first
+  await expect(page.locator('table.cmp thead th')).toHaveText(['Jangal', 'Ancestry', 'MyHeritage', 'FamilySearch'])
+  // Family titles aren't only Gujarati and Hindi
+  await expect(page.getByRole('heading', { name: "Your family's own words, in any language" })).toBeVisible()
+})
+
+test('the about page starts light even when the system is dark, and its theme button switches and remembers', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/about/')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+  const toggle = page.getByRole('button', { name: 'Dark theme' })
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
+  await toggle.click()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+})
+
 test('old /app/ links open the app at /, query and all', async ({ page, request }) => {
   await page.goto('/app/?sample')
   await expect(page).toHaveURL(/\/\?sample$|\/$/)
@@ -112,12 +154,12 @@ test('the preview image is 1200 by 630 and under 300 KB (PLAN W-3)', async ({ pa
   expect([body.readUInt32BE(16), body.readUInt32BE(20)]).toEqual([1200, 630])
 })
 
-test('robots.txt and the sitemap list the app and the privacy page (PLAN 10.4)', async ({ request }) => {
+test('robots.txt and the sitemap list the app, the about page and the privacy page (PLAN 10.4)', async ({ request }) => {
   const robots = await (await request.get('/robots.txt')).text()
   expect(robots).toContain('Allow: /')
   expect(robots).toMatch(/Sitemap: https?:\/\/.+\/sitemap\.xml/)
   const sitemap = await (await request.get('/sitemap.xml')).text()
-  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)).toEqual(['/', '/privacy/'])
+  expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname)).toEqual(['/', '/about/', '/privacy/'])
 })
 
 test('a missing page is a real 404 with a way home', async ({ page }) => {

@@ -8,7 +8,7 @@
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 import sharp from 'sharp'
-import { readFile, unlink, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -394,6 +394,23 @@ async function askFlow() {
 
 if (!only.length || only.some((w) => 'wireflow-tree'.startsWith(w))) await treeFlow()
 if (!only.length || only.some((w) => 'wireflow-ask'.startsWith(w))) await askFlow()
+
+// ---- The about page's screenshots (LANDING.md LP-8): WebP copies of light ones from docs/, at the
+// two widths its srcset offers (half and full), in public/about/. The PNGs are too heavy for a page.
+async function aboutShots() {
+  const dir = new URL('public/about/', root)
+  await mkdir(dir, { recursive: true })
+  const pairs = [['screenshot-light', 'relate'], ['hover-light', 'build'], ['titles-light', 'titles'], ['timeline-light', 'timeline'], ['fill-in-light', 'fill-in'], ['share-light', 'share']]
+  for (const [from, to] of pairs) {
+    const src = new URL(`docs/${from}.png`, root).pathname
+    const { width } = await sharp(src).metadata()
+    for (const w of [width / 2, width]) {
+      await sharp(src).resize({ width: w }).webp({ quality: 78 }).toFile(new URL(`${to}-${w}.webp`, dir).pathname)
+      console.log(`public/about/${to}-${w}.webp`)
+    }
+  }
+}
+if (!only.length || only.includes('about')) await aboutShots()
 
 await browser.close()
 await server.close()

@@ -27,6 +27,12 @@ for (const scheme of ['light', 'dark'] as const) {
       expect(await scan(page)).toEqual([])
     })
 
+    test('the about page (LANDING.md), with every question open', async ({ page }) => {
+      await page.goto('/about/')
+      await page.locator('.faq details').evaluateAll((all) => all.forEach((d) => d.setAttribute('open', '')))
+      expect(await scan(page)).toEqual([])
+    })
+
     test('the tree', async ({ page }) => {
       await openSample(page)
       expect(await scan(page)).toEqual([])
@@ -150,6 +156,12 @@ test.describe('on a phone', () => {
     await page.locator('.quick-card').waitFor()
     await page.waitForTimeout(600)
     expect(await scan(page)).toEqual([])
+  })
+
+  test('the about page fits, and its comparison scrolls inside its box (LANDING.md)', async ({ page }) => {
+    await page.goto('/about/')
+    expect(await scan(page)).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
   })
 
   test('the titles editor fits and has names for every button (TODO.md F9)', async ({ page }) => {

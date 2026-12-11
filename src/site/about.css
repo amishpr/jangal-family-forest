@@ -1,0 +1,372 @@
+/* The landing page at /about/ (LANDING.md), on top of site.css. Kept apart so the privacy and 404
+   pages don't carry it: each page inlines only the stylesheets it links. */
+
+.about {
+  padding-bottom: 24px;
+}
+.about img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.chunky.big {
+  height: 54px;
+  padding: 0 26px;
+  font-size: 17px;
+}
+
+/* The first screen */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 48px;
+  align-items: center;
+  padding: 48px 0 16px;
+}
+.eyebrow {
+  margin: 0 0 12px;
+  font: 800 13.5px var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--leaf-deep);
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+}
+.hero .lede {
+  max-width: 36em;
+}
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trust li {
+  padding: 5px 13px;
+  border-radius: 99px;
+  background: var(--mint-2);
+  border: 2px solid var(--ledge);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--leaf-deep);
+}
+
+/* Screenshots, framed like the app's panels */
+.shot {
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 2px solid var(--line);
+  box-shadow: var(--soft), 0 4px 0 var(--ledge);
+  background: var(--tile);
+}
+.shot.phone {
+  max-width: 300px;
+  justify-self: center;
+  border-radius: 30px;
+  border: 6px solid var(--ink);
+}
+
+/* Sections */
+.band {
+  padding-top: 72px;
+}
+.band > h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+}
+.sec-lede {
+  margin: 12px 0 0;
+  max-width: 42em;
+  font-size: 18.5px;
+  color: var(--ink-2);
+}
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 64px;
+}
+.feature.flip > :first-child {
+  order: 2;
+}
+.feature h3 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+}
+.feature p,
+.feature ul {
+  margin: 12px 0 0;
+  color: var(--ink-2);
+  font-size: 17.5px;
+}
+/* The reset takes bullets away, so the lists of points get theirs back */
+.feature ul:not(.words),
+.fair ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+.feature li + li,
+.fair li + li {
+  margin-top: 4px;
+}
+
+/* How are we related: the steps, then the answer */
+.relate {
+  padding: 26px;
+  border-radius: 24px;
+  background: var(--mint-2);
+  border: 2px solid var(--ledge);
+}
+.chain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  counter-reset: step;
+}
+.chain li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--tile);
+  border: 2px solid var(--line);
+  font-weight: 700;
+  counter-increment: step;
+}
+.chain li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 99px;
+  background: var(--mint);
+  color: var(--leaf-deep);
+  font-size: 13px;
+  flex: none;
+}
+.relate .answer {
+  margin: 14px 0 0;
+  padding: 12px 18px;
+  border-radius: 16px;
+  background: var(--leaf);
+  color: var(--on-leaf);
+  font: 800 20px var(--font-display);
+}
+
+/* Family titles */
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 !important;
+  list-style: none;
+}
+.words li {
+  display: grid;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--tile);
+  border: 2px solid var(--line);
+  line-height: 1.25;
+}
+.words b {
+  font: 800 18px var(--font-display);
+  color: var(--ink);
+}
+.words span {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.words .yours {
+  border-style: dashed;
+  border-color: var(--leaf);
+  background: var(--mint-2);
+}
+.words .yours b {
+  color: var(--leaf-deep);
+}
+
+/* The comparison: a real table, so it reads in order */
+.cmp-wrap {
+  margin-top: 28px;
+  overflow-x: auto;
+  border-radius: 24px;
+  border: 2px solid var(--line);
+  background: var(--tile);
+  box-shadow: var(--soft);
+}
+.cmp {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+.cmp caption {
+  caption-side: bottom;
+  padding: 12px 20px 16px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.cmp th,
+.cmp td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 2px solid var(--mint-2);
+  color: var(--ink-2);
+}
+.cmp thead th,
+.cmp thead td {
+  border-top: 0;
+  background: var(--mint-2);
+  font: 800 18px var(--font-display);
+  color: var(--ink);
+}
+.cmp thead th.us {
+  background: var(--leaf);
+  color: var(--on-leaf);
+}
+.cmp tbody th {
+  width: 20%;
+  font-weight: 700;
+  color: var(--ink);
+}
+.cmp td.us {
+  background: color-mix(in srgb, var(--leaf) 9%, var(--tile));
+  font-weight: 700;
+  color: var(--ink);
+}
+.fair {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.fair > div,
+.card {
+  padding: 22px 24px;
+  border-radius: 22px;
+  background: var(--mint-2);
+  border: 2px solid var(--ledge);
+}
+.fair h3,
+.card h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+}
+.fair p,
+.fair ul,
+.card p {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+}
+
+/* Privacy */
+.cards3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+/* Questions: the answers are in the page, so search engines read them too */
+.faq {
+  margin-top: 24px;
+  display: grid;
+  gap: 10px;
+  max-width: 860px;
+}
+.faq details {
+  padding: 2px 20px;
+  border-radius: 18px;
+  background: var(--tile);
+  border: 2px solid var(--line);
+}
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  list-style: none;
+  font: 800 19px var(--font-display);
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: '+';
+  color: var(--leaf);
+  font-size: 24px;
+  line-height: 1;
+}
+.faq details[open] summary::after {
+  content: '\2212';
+}
+.faq details p {
+  margin: 0 0 16px;
+  color: var(--ink-2);
+}
+
+/* The last word */
+.final {
+  margin-top: 80px;
+  padding: 48px 28px;
+  border-radius: 32px;
+  background: var(--leaf);
+  color: var(--on-leaf);
+  text-align: center;
+}
+.final h2 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+}
+.final > p {
+  margin: 12px auto 0;
+  max-width: 36em;
+}
+.final .ctas {
+  justify-content: center;
+}
+.final .chunky {
+  background: var(--on-leaf);
+  color: var(--leaf-deep);
+  box-shadow: 0 3px 0 var(--ledge-leaf);
+}
+.final .chunky.ghost {
+  background: transparent;
+  color: var(--on-leaf);
+  box-shadow: inset 0 0 0 2px var(--on-leaf);
+}
+
+@media (max-width: 860px) {
+  .hero,
+  .feature,
+  .fair,
+  .cards3 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .feature.flip > :first-child {
+    order: 0;
+  }
+  .hero {
+    padding-top: 28px;
+  }
+}

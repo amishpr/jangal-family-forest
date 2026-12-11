@@ -18,6 +18,7 @@
     { "path": "/*.html", "headers": { "Cache-Control": "public, max-age=0, must-revalidate" } },
     { "path": "/", "headers": { "Cache-Control": "public, max-age=0, must-revalidate" } },
     { "path": "/app/", "headers": { "Cache-Control": "public, max-age=0, must-revalidate", "X-Robots-Tag": "noindex, follow" } },
+    { "path": "/about/", "headers": { "Cache-Control": "public, max-age=0, must-revalidate" } },
     { "path": "/privacy/", "headers": { "Cache-Control": "public, max-age=0, must-revalidate" } },
     { "path": "/add/", "headers": { "Cache-Control": "public, max-age=0, must-revalidate", "X-Robots-Tag": "noindex, nofollow", "Referrer-Policy": "no-referrer" } },
     { "path": "/sw.js", "headers": { "Cache-Control": "public, max-age=0, must-revalidate" } },

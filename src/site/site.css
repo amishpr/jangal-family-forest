@@ -1,5 +1,6 @@
-/* The public pages (PLAN 10.1): privacy and 404. The landing page was removed (TODO.md F7). The same
-   tokens and pieces as the app, inlined into each page so it paints from the first response. */
+/* The public pages (PLAN 10.1): about, privacy and 404. The landing page came back at /about/
+   (LANDING.md), with its own about.css. The same tokens and pieces as the app, inlined into each page
+   so it paints from the first response. */
 @import 'tailwindcss/preflight';
 @import '../styles/tokens.css';
 
@@ -96,6 +97,26 @@
   display: flex;
   align-items: center;
   gap: 10px;
+}
+/* About and Privacy, with the open page underlined */
+.head-nav {
+  display: flex;
+  gap: 16px;
+  margin-right: 6px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.head-nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.head-nav a:hover,
+.head-nav a[aria-current='page'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--leaf);
+  text-underline-offset: 6px;
 }
 .theme-toggle {
   width: 42px;

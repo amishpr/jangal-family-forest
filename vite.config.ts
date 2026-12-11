@@ -27,8 +27,8 @@ process.env.VITE_SITE_URL = siteUrl()
 process.env.VITE_OG_IMAGE = og.file
 
 // One multi page build (PLAN 10.1). Each page is its own HTML file, so no host needs rewrite rules:
-// "/" is the app (TODO.md F6; there's no landing page any more), "/app/" sends old links there,
-// "/privacy/" explains what happens to your data, and "/404.html" is served for anything else.
+// "/" is the app (TODO.md F6), "/about/" says what Jangal is (LANDING.md), "/app/" sends old links
+// to "/", "/privacy/" explains what happens to your data, and "/404.html" is served for anything else.
 export default defineConfig({
   plugins: [
     react(),
@@ -46,7 +46,7 @@ export default defineConfig({
         globIgnores: [
           '**/exportPdf-*', '**/html2canvas-*', '**/purify.es-*', '**/index.es-*', '**/PhotoCropper-*',
           '**/*vietnamese*', '**/*latin-ext*', '**/noto-sans-gujarati-*', '**/*.ttf',
-          'viewer-template.html', 'og/**', 'app/index.html', 'privacy/**', '404.html',
+          'viewer-template.html', 'og/**', 'app/index.html', 'about/**', 'privacy/**', '404.html',
           // The fill-in page is for relatives, not the app
           'add/**', '**/add-*',
         ],
@@ -71,6 +71,8 @@ export default defineConfig({
       input: {
         app: page('./index.html'),
         oldAppAddress: page('./app/index.html'),
+        // The landing page (LANDING.md)
+        about: page('./about/index.html'),
         // The fill-in page a relative opens from a link (SHARE.md SH-4)
         add: page('./add/index.html'),
         privacy: page('./privacy/index.html'),

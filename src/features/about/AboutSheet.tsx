@@ -37,6 +37,10 @@ export default function AboutSheet() {
             See the start page
             <ArrowRight />
           </button>
+          {/* The landing page (LANDING.md), with the whole story and how Jangal compares */}
+          <a className="chunky" href={`${import.meta.env.BASE_URL}about/`}>
+            More about Jangal
+          </a>
         </div>
       )}
       {readOnly && (
