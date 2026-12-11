@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--csp-->
+    <!-- The landing page, at /about/ (LANDING.md): what Jangal is, for search and for anyone who wants
+         to know before they start. "/" stays the app. -->
+    <title>Free Family Tree Maker, Private With No Account | Jangal</title>
+    <meta name="description" content="Build your family tree in your browser, free with no account. See how anyone is related in plain words, in your family's own language. Nothing is uploaded." />
+    <link rel="canonical" href="%VITE_SITE_URL%/about/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#EFF7F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#24211C" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jangal (જંગલ)" />
+    <meta property="og:title" content="Jangal: a free, private family tree maker" />
+    <meta property="og:description" content="Build your family tree in your browser and see how anyone is related, in plain words. No account, and nothing is uploaded." />
+    <meta property="og:url" content="%VITE_SITE_URL%/about/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og/%VITE_OG_IMAGE%" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A family tree in Jangal, with the path from Ranbir to his cousin Kareena highlighted" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!--jsonld-->
+    <link rel="stylesheet" href="/src/site/site.css" />
+    <link rel="stylesheet" href="/src/site/about.css" />
+    <!-- Light by default, or the theme picked in the app or here. Also runs the theme button. -->
+    <script>
+      ;(function () {
+        var root = document.documentElement
+        var t = 'light'
+        try {
+          if (localStorage.getItem('jangal:theme') === 'dark') t = 'dark'
+        } catch (e) {}
+        function show() {
+          root.setAttribute('data-theme', t)
+          var b = document.querySelector('.theme-toggle')
+          if (b) b.setAttribute('aria-pressed', String(t === 'dark'))
+        }
+        show()
+        document.addEventListener('DOMContentLoaded', show)
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest || !e.target.closest('.theme-toggle')) return
+          t = t === 'dark' ? 'light' : 'dark'
+          show()
+          try {
+            localStorage.setItem('jangal:theme', t)
+          } catch (e) {}
+        })
+      })()
+    </script>
+  </head>
+  <body>
+    <!--site:about-->
+  </body>
+</html>

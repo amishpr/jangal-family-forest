@@ -6,7 +6,7 @@ import { link } from './links'
 export function Privacy() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader current="privacy" />
       <main id="main" className="prose">
         <h1>Privacy</h1>
         <p className="lede">The short version: your family tree never leaves your browser unless you export it yourself.</p>

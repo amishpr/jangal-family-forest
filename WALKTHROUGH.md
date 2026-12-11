@@ -69,7 +69,9 @@ page, at `/`, and its start screen says what Jangal is. Once there's a tree, `/`
 it, and "See the start page" in About shows the start screen again: "Back to your tree" first, then
 the usual ways in. Starting a new tree from there keeps the open one saved. The build puts the same words in the page's
 `<noscript>`, with a title, a description, and JSON-LD, so search engines and link previews can
-read it without running the app. Old links to `/app/` reach a tiny page that sends them on to `/`
+read it without running the app. The longer story, every feature with a screenshot and how Jangal
+compares with other family tree sites, came back as its own page at `/about/`, linked from the start
+page and the About sheet. Old links to `/app/` reach a tiny page that sends them on to `/`
 with the same query. The privacy and 404 pages are still plain static HTML. The trees themselves
 only ever live in each browser, so nothing private can end up in search results.
 
@@ -374,13 +376,25 @@ a print stylesheet and a Print button on each tab, with no new library:
 
 ## The public site
 
-The privacy and 404 pages are React components rendered with `renderToStaticMarkup` at build time
-by `scripts/prerender.mjs`, which also inlines their CSS. They send no JavaScript bundle. The same
-script gives the app's page at `/` its JSON-LD (`WebSite` and `WebApplication`), the font
-preloads, and the start screen's words in its `<noscript>`.
+The about, privacy and 404 pages are React components rendered with `renderToStaticMarkup` at
+build time by `scripts/prerender.mjs`, which also inlines their CSS. They send no JavaScript bundle,
+just a few lines inline for the theme button. The same script gives the app's page at `/` its
+JSON-LD (`WebSite` and `WebApplication`), the font preloads, and the start screen's words in its
+`<noscript>`.
 
-`scripts/build-seo.mjs` then writes `robots.txt` and the sitemap (`/` and `/privacy/`) for the
-deploy context. A preview
+`/about/` is the page written for search. One phrase, "free family tree maker", leads the title,
+the only `h1` and the first sentence, and every feature gets its own heading, so the page can answer
+the searches around it: how are we related, family titles in your own language, a family tree
+poster. Its JSON-LD calls it an `AboutPage` about the app. There's no `FAQPage` markup: Google stopped
+showing FAQ results for sites like this one, so the questions are there for people, and Google
+still reads them as text. The comparison with Ancestry, MyHeritage and FamilySearch only states what
+their own help pages say, with the date it was checked, and says plainly when they're the better
+choice. Its screenshots are WebP copies of the README's, at two widths, so a phone downloads about
+22 KB for the first one instead of a 100 KB PNG. Its styles live in their own `about.css`, so the
+privacy and 404 pages don't carry them.
+
+`scripts/build-seo.mjs` then writes `robots.txt` and the sitemap (`/`, `/about/` and `/privacy/`) for
+the deploy context. A preview
 deploy blocks crawlers and sends `noindex`, so previews never compete with the real site. It also
 writes a Content Security Policy onto every page, allowing each page's inline scripts by hash.
 

@@ -21,6 +21,11 @@ export default [
     limit: '10 KB',
   },
   {
+    name: 'About page: HTML with its CSS inlined (LANDING.md)',
+    path: 'dist/about/index.html',
+    limit: '25 KB',
+  },
+  {
     name: 'Privacy page: HTML with its CSS inlined',
     path: 'dist/privacy/index.html',
     limit: '25 KB',

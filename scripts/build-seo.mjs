@@ -33,9 +33,10 @@ const lastmod = (paths) => {
   }
   return new Date().toISOString().slice(0, 10)
 }
-// The app at "/" (TODO.md F6) and the privacy page. "/app/" only sends old links to "/".
+// The app at "/" (TODO.md F6), the about and privacy pages. "/app/" only sends old links to "/".
 const urls = [
   [`${site}/`, lastmod(['index.html', 'src/app/StartInfo.tsx', 'src/app/EmptyStart.tsx'])],
+  [`${site}/about/`, lastmod(['about/index.html', 'src/site/About.tsx', 'src/site/about.css'])],
   [`${site}/privacy/`, lastmod(['privacy/index.html', 'src/site/Privacy.tsx'])],
 ]
 await write(

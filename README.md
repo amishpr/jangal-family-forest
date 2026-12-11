@@ -19,9 +19,10 @@ family tree, we have a family forest.
 The app is the site's front page, at `/`. Its start screen says what Jangal is, and it's built to
 be found in search and to preview well when shared. Once there's a tree, `/` opens it, and "See
 the start page" in About shows the start screen again. Old links to `/app/` still open it. Next to it
-are two small static pages, `/privacy/` and a 404 page. There was a separate landing page, and it
-was removed so people can focus on the app and see the family tree as soon as they open the site.
-The thinking behind it, the library choices, and the bugs that came up along the way are in
+are three small static pages: `/about/`, which tells the whole story and how Jangal compares with
+other family tree sites, `/privacy/`, and a 404 page. The landing page used to be the front page. It
+moved to `/about/` so people can focus on the app and see the family tree as soon as they open the
+site. The thinking behind it, the library choices, and the bugs that came up along the way are in
 [WALKTHROUGH.md](WALKTHROUGH.md).
 
 ## Features
@@ -198,7 +199,7 @@ The fill-in page is shown at phone size.
 index.html                       The app's page, at "/"
 add/index.html                   The fill-in page a relative opens from a link
 app/index.html                   Sends old links to /app/ on to "/", query and all
-privacy/, 404.html               The static pages, rendered to HTML at build time
+about/, privacy/, 404.html       The static pages, rendered to HTML at build time
 viewer.html                      The family page template (a separate, single file build)
 WALKTHROUGH.md                   How it was built and why
 deploy/headers.json              Security and cache headers for every host
@@ -254,7 +255,7 @@ src/
     export/, import/             Sharing, the PDF and picture renderers, importing, and combining trees
     sheets/                      The sheet frame, the people picker, and "Who are you?"
   add/                           The fill-in page: the form, its draft, and sending the reply
-  site/                          The privacy and 404 pages, and the server render entry
+  site/                          The about, privacy and 404 pages, and the server render entry
   viewer/main.tsx                The family page's entry point
   styles/                        Tokens and the app's CSS
   ui/                            The avatar, the wordmark, and the icon list
@@ -298,7 +299,8 @@ npx playwright@1.48 install chromium
 - `npm run wordmark`, `npm run og`, `npm run screens`, and `npm run icons` regenerate the
   wordmark, the preview image, the screenshots and wireflows in `docs/`, and the app icons (run
   `npm run build` before `npm run screens`, and `npm run screens -- fan ask` makes only the
-  screenshots whose names start with those words)
+  screenshots whose names start with those words; `npm run screens -- about` writes the about
+  page's WebP copies of them to `public/about/`)
 - `npm run icon-paths` writes the drawings of the interface icons listed in `src/ui/icons.ts`
   (bold, and fill where asked) into `src/ui/icons.gen.ts`; run it after adding an icon
 - `npm run hosts` writes the headers in `deploy/headers.json` into `netlify.toml` and
@@ -331,10 +333,13 @@ links to the repository in `src/brand.ts`; set `VITE_REPO_URL` to point it somew
   in its `<noscript>`, so search engines and link previews can read it.
 - `/app/` is a tiny page that opens `/` with the same query, so old links and `/app/?sample` still
   work on every host, GitHub Pages included. It's marked `noindex`.
-- `/privacy/` and the 404 page are static HTML, with no JavaScript bundle.
+- `/about/` says what Jangal is, for search and for anyone who wants to know before they start:
+  every feature with a screenshot, how it compares with Ancestry, MyHeritage and FamilySearch, and
+  common questions. It's indexed, with its own title, description and JSON-LD (`AboutPage`).
+- `/privacy/` and the 404 page are static HTML, with no JavaScript bundle, and so is `/about/`.
 - `/add/` is the fill-in page relatives open from a link. It's marked `noindex`, left out of the
   sitemap and the service worker, and its policy says `connect-src 'none'`.
-- The sitemap lists `/` and `/privacy/`, and Lighthouse CI checks both.
+- The sitemap lists `/`, `/about/` and `/privacy/`, and Lighthouse CI checks all three.
 
 ## Privacy
 
@@ -357,7 +362,8 @@ Budgets, checked by `npm run size` (compressed with Brotli):
 | What | Budget | Now |
 | --- | --- | --- |
 | The app's HTML page | 10 KB | 2.1 KB |
-| Privacy page HTML with its CSS inlined | 25 KB | 7.2 KB |
+| About page HTML with its CSS inlined | 25 KB | 11.2 KB |
+| Privacy page HTML with its CSS inlined | 25 KB | 7.3 KB |
 | App JavaScript on first load (16 files) | 200 KB | 160 KB |
 | App CSS | 25 KB | 13.8 KB |
 | Fill-in page JavaScript, before a photo is picked | 90 KB | 80 KB |

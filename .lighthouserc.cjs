@@ -1,18 +1,20 @@
 // Lighthouse CI (PLAN 10.5, W-5): Lighthouse mobile on the built site, best of three runs, against
-// the speed and quality budgets: the privacy page, and the app at "/" with the sample family open.
+// the speed and quality budgets: the about and privacy pages, and the app at "/" with the sample
+// family open.
 const staticPage = '/privacy/'
+const aboutPage = '/about/'
 
 module.exports = {
   ci: {
     collect: {
       staticDistDir: './dist',
-      url: [`http://localhost${staticPage}`, 'http://localhost/?sample'],
+      url: [`http://localhost${aboutPage}`, `http://localhost${staticPage}`, 'http://localhost/?sample'],
       numberOfRuns: 3,
     },
     assert: {
       assertMatrix: [
         {
-          matchingUrlPattern: `localhost(:\\d+)?${staticPage}$`,
+          matchingUrlPattern: `localhost(:\\d+)?(${staticPage}|${aboutPage})$`,
           assertions: {
             'categories:performance': ['error', { minScore: 0.95 }],
             'categories:accessibility': ['error', { minScore: 1 }],

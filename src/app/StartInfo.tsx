@@ -42,7 +42,9 @@ export function StartInfo() {
         ))}
       </ul>
       <p className="start-foot">
-        Free, with nothing to install. <a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a>
+        Free, with nothing to install. <a href={`${import.meta.env.BASE_URL}about/`}>More about Jangal</a>
+        {' · '}
+        <a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a>
         {BRAND.repoUrl && (
           <>
             {' · '}

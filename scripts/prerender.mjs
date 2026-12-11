@@ -1,4 +1,4 @@
-// Renders the privacy and 404 pages to plain HTML (PLAN 10.1, 10.5): the React markup goes into the
+// Renders the about, privacy and 404 pages to plain HTML (PLAN 10.1, 10.5): the React markup goes into the
 // body, the stylesheet is inlined so it paints from the first response, and the two main fonts are
 // preloaded. No React is sent to the browser. The app at "/" (TODO.md F6) gets its JSON-LD, the
 // same font preloads, and what the start screen says about Jangal in its <noscript>.
@@ -39,7 +39,31 @@ const jsonLd = {
   ],
 }
 
+// The landing page at /about/ (LANDING.md): the page itself, and the app it's about. Google reads
+// each page by itself, so the app is described here too.
+const aboutLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      '@id': `${site}/about/#page`,
+      url: `${site}/about/`,
+      name: 'Free Family Tree Maker, Private With No Account',
+      description:
+        "Build your family tree in your browser, free with no account. See how anyone is related in plain words, in your family's own language. Nothing is uploaded.",
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': `${site}/#app` },
+      primaryImageOfPage: `${site}/about/relate-1440.webp`,
+      inLanguage: 'en',
+    },
+    jsonLd['@graph'][0],
+    jsonLd['@graph'][1],
+  ],
+}
+const LD = { about: aboutLd }
+
 const PAGES = [
+  ['about', 'about/index.html'],
   ['privacy', 'privacy/index.html'],
   ['notFound', '404.html'],
 ]
@@ -59,7 +83,7 @@ for (const [name, file] of PAGES) {
     const preload = [...new Set(fonts)].map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('')
     html = html.replace(tag, `${preload}<style>${css}</style>`)
   }
-  html = html.replace('<!--jsonld-->', '')
+  html = html.replace('<!--jsonld-->', LD[name] ? `<script type="application/ld+json">${JSON.stringify(LD[name])}</script>` : '')
   await writeFile(path, html)
   console.log(`${file}: ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB`)
 }
