@@ -646,9 +646,30 @@
     font-size: 13px;
     color: var(--ink-3);
   }
+  .start-about a,
   .start-foot a {
     color: var(--leaf-deep);
     font-weight: 700;
+  }
+  .start-about a {
+    white-space: nowrap;
+  }
+  /* The about page, in the start page's corner next to the theme button */
+  .corner-link {
+    height: 46px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 18px;
+    border-radius: 99px;
+    background: var(--tile);
+    box-shadow: 0 4px 0 var(--ledge), var(--soft);
+    font-weight: 700;
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  .corner-link:hover {
+    background: var(--mint-2);
+    color: var(--ink);
   }
   .start-tile {
     display: grid;

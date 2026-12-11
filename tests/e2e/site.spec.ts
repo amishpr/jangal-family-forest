@@ -29,7 +29,10 @@ test('the start screen: the name, then the ways in, then a short word about Jang
   await expect(page.getByRole('heading', { name: 'About Jangal' })).toBeVisible()
   await expect(page.locator('.start-points li')).toHaveCount(6)
   await expect(page.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy/')
-  await expect(page.getByRole('link', { name: 'More about Jangal' })).toHaveAttribute('href', '/about/')
+  // The about page, from the corner, the short word about Jangal, and the foot
+  for (const name of ['About Jangal', 'Read more about Jangal', 'More about Jangal']) {
+    await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', '/about/')
+  }
   // "The Family Forest" sits under the wordmark, not beside it
   const [mark, sub] = await Promise.all([h1.locator('.wm').boundingBox(), h1.locator('.sub').boundingBox()])
   expect(sub!.y).toBeGreaterThan(mark!.y + mark!.height - 4)
