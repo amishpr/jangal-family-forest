@@ -36,9 +36,6 @@ export function EmptyStart() {
   return (
     <main className="empty-start" aria-label={hasTree ? 'Start page' : 'Start a family tree'}>
       <div className="corner">
-        <a className="corner-link" href={`${import.meta.env.BASE_URL}about/`}>
-          About Jangal
-        </a>
         <div className="pillset">
           <ThemeButton />
         </div>

@@ -362,8 +362,8 @@ Budgets, checked by `npm run size` (compressed with Brotli):
 | What | Budget | Now |
 | --- | --- | --- |
 | The app's HTML page | 10 KB | 2.1 KB |
-| About page HTML with its CSS inlined | 25 KB | 11.2 KB |
-| Privacy page HTML with its CSS inlined | 25 KB | 7.3 KB |
+| About page HTML with its CSS inlined | 25 KB | 11.9 KB |
+| Privacy page HTML with its CSS inlined | 25 KB | 7.9 KB |
 | App JavaScript on first load (16 files) | 200 KB | 160 KB |
 | App CSS | 25 KB | 13.8 KB |
 | Fill-in page JavaScript, before a photo is picked | 90 KB | 80 KB |

@@ -2,6 +2,8 @@
    (LANDING.md), with its own about.css. The same tokens and pieces as the app, inlined into each page
    so it paints from the first response. */
 @import 'tailwindcss/preflight';
+@import '@fontsource-variable/source-sans-3/wght.css';
+@import '@fontsource-variable/figtree/wght.css';
 @import '../styles/tokens.css';
 
 @layer base {

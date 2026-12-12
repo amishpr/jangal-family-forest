@@ -29,10 +29,9 @@ test('the start screen: the name, then the ways in, then a short word about Jang
   await expect(page.getByRole('heading', { name: 'About Jangal' })).toBeVisible()
   await expect(page.locator('.start-points li')).toHaveCount(6)
   await expect(page.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy/')
-  // The about page, from the corner, the short word about Jangal, and the foot
-  for (const name of ['About Jangal', 'Read more about Jangal', 'More about Jangal']) {
-    await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', '/about/')
-  }
+  // One way to the about page, under the short word about Jangal
+  await expect(page.locator('a[href="/about/"]')).toHaveCount(1)
+  await expect(page.getByRole('link', { name: 'Read more about Jangal' })).toBeVisible()
   // "The Family Forest" sits under the wordmark, not beside it
   const [mark, sub] = await Promise.all([h1.locator('.wm').boundingBox(), h1.locator('.sub').boundingBox()])
   expect(sub!.y).toBeGreaterThan(mark!.y + mark!.height - 4)
@@ -91,6 +90,9 @@ test('the about page is written for search: its tags, one heading, its structure
   expect(await meta('meta[name="robots"]')).toContain('index, follow')
   await expect(page.locator('h1')).toHaveCount(1)
   await expect(page.locator('h1')).toHaveText('A free family tree maker that stays on your device')
+  // The app's own fonts, not the system's, so it looks like the app
+  await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(2)
+  expect(await page.evaluate(() => document.fonts.check('800 56px "Source Sans 3 Variable"'))).toBe(true)
   expect(await page.locator('script[src]').count()).toBe(0)
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!)
   expect(ld['@graph'].map((x: { '@type': string }) => x['@type'])).toEqual(['AboutPage', 'WebSite', 'WebApplication'])
